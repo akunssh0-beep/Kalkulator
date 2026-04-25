@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Medis UGD Pro v3</title>
+    <meta name="theme-color" content="#1e40af">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+<link rel="stylesheet" href="css/style.css">
+    <!-- PWA Optimized by it.adi.p Automator -->
+    <meta name="theme-color" content="#ff0000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body class="min-h-screen">
+
+    <div class="app-container border-x border-gray-200">
+        <header class="bg-gradient-to-br from-blue-700 to-indigo-600 text-white p-6 shadow-lg">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                        UGD Pro Tools
+                    </h1>
+                    <p class="text-[10px] font-bold opacity-80 mt-1 uppercase tracking-widest">Puskesmas Sampanahan • v3.0</p>
+                </div>
+                <div id="offline-label" class="bg-white/20 px-3 py-1 rounded-full text-[10px] font-bold">ONLINE</div>
+            </div>
+        </header>
+
+        <nav class="flex overflow-x-auto border-b bg-white sticky top-0 z-20 shadow-sm no-scrollbar">
+            <button onclick="openTab(event, 'infus')" class="tab-link flex-shrink-0 px-6 py-4 text-xs uppercase tracking-wider active-tab">Infus</button>
+            <button onclick="openTab(event, 'dosis')" class="tab-link flex-shrink-0 px-6 py-4 text-xs uppercase tracking-wider">Dosis Anak</button>
+            <button onclick="openTab(event, 'titrasi')" class="tab-link flex-shrink-0 px-6 py-4 text-xs uppercase tracking-wider">Titrasi</button>
+            <button onclick="openTab(event, 'gcs')" class="tab-link flex-shrink-0 px-6 py-4 text-xs uppercase tracking-wider">GCS</button>
+            <button onclick="openTab(event, 'apgar')" class="tab-link flex-shrink-0 px-6 py-4 text-xs uppercase tracking-wider">APGAR</button>
+            <button onclick="openTab(event, 'map')" class="tab-link flex-shrink-0 px-6 py-4 text-xs uppercase tracking-wider">MAP</button>
+            <button onclick="openTab(event, 'hpl')" class="tab-link flex-shrink-0 px-6 py-4 text-xs uppercase tracking-wider">HPL</button>
+            <button onclick="openTab(event, 'parkland')" class="tab-link flex-shrink-0 px-6 py-4 text-xs uppercase tracking-wider">Luka Bakar</button>
+        </nav>
+
+        <main class="p-6 flex-grow pb-24">
+            
+            <section id="infus" class="tab-content active">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-lg font-extrabold text-blue-900 border-l-4 border-blue-600 pl-3">Tetesan Infus (TPM)</h2>
+                    <button onclick="clearFields('infus')" class="text-[10px] text-gray-400 font-bold hover:text-red-500">RESET</button>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Volume Cairan (ml)</label>
+                        <input type="number" id="infus_vol" class="w-full bg-transparent text-xl font-bold outline-none" placeholder="500">
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Waktu Target (Jam)</label>
+                        <input type="number" id="infus_jam" class="w-full bg-transparent text-xl font-bold outline-none" placeholder="8">
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2">Jenis Infus Set</label>
+                        <select id="infus_faktor" class="w-full bg-transparent font-bold text-blue-700 outline-none cursor-pointer">
+                            <option value="20">Makro (20 tts/ml)</option>
+                            <option value="15">Makro (15 tts/ml)</option>
+                            <option value="60">Mikro (60 tts/ml)</option>
+                        </select>
+                    </div>
+                    <button onclick="hitungInfus()" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black shadow-lg hover:bg-blue-700 active:scale-95 transition-all">HITUNG SEKARANG</button>
+                    
+                    <div id="res_infus" class="hidden mt-6 p-8 bg-blue-50 rounded-3xl text-center border-2 border-blue-100">
+                        <p class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1">Hasil Perhitungan</p>
+                        <div class="flex justify-center items-baseline gap-2">
+                            <span id="val_infus" class="text-6xl font-black text-blue-900">0</span>
+                            <span class="text-lg font-bold text-blue-700 italic">tpm</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="titrasi" class="tab-content">
+                <h2 class="text-lg font-extrabold text-emerald-900 mb-6 border-l-4 border-emerald-500 pl-3 uppercase">Titrasi Syringe Pump</h2>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-2xl">
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Berat Badan (kg)</label>
+                            <input type="number" id="tr_bb" class="w-full bg-transparent font-black" placeholder="60">
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-2xl">
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Dosis (mcg/kg/mnt)</label>
+                            <input type="number" id="tr_dosis" class="w-full bg-transparent font-black" placeholder="5">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-2xl">
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Sediaan Obat (mg)</label>
+                            <input type="number" id="tr_obat" class="w-full bg-transparent font-black" placeholder="200">
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-2xl">
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Pelarut (ml)</label>
+                            <input type="number" id="tr_pelarut" class="w-full bg-transparent font-black" placeholder="50">
+                        </div>
+                    </div>
+                    <button onclick="hitungTitrasi()" class="w-full bg-emerald-600 text-white py-4 rounded-2xl font-black shadow-lg hover:bg-emerald-700 transition-all">HITUNG KECEPATAN</button>
+                    
+                    <div id="res_titrasi" class="hidden mt-6 p-6 bg-emerald-900 text-white rounded-3xl shadow-xl text-center">
+                        <p class="text-[10px] font-bold uppercase opacity-60 tracking-widest mb-2">Setting Alat (ml/jam)</p>
+                        <p id="val_titrasi" class="text-5xl font-black">0</p>
+                        <p id="konsentrasi_info" class="text-[10px] mt-4 font-mono opacity-50 bg-black/20 p-2 rounded-lg"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="apgar" class="tab-content">
+                <h2 class="text-lg font-extrabold text-rose-900 mb-6 border-l-4 border-rose-500 pl-3 uppercase">Penilaian APGAR</h2>
+                <div class="space-y-4">
+                    <div class="bg-white border rounded-2xl p-4 space-y-4 shadow-sm">
+                        <div class="flex flex-col"><label class="text-[10px] font-black text-gray-400 uppercase">Appearance (Kulit)</label>
+                        <select id="ap_a" onchange="hitungAPGAR()" class="p-2 border-b-2 border-gray-100 font-bold outline-none"><option value="0">0 - Biru/Pucat</option><option value="1">1 - Badan Merah, Tangan Biru</option><option value="2">2 - Merah Seluruh Tubuh</option></select></div>
+                        <div class="flex flex-col"><label class="text-[10px] font-black text-gray-400 uppercase">Pulse (Nadi)</label>
+                        <select id="ap_p" onchange="hitungAPGAR()" class="p-2 border-b-2 border-gray-100 font-bold outline-none"><option value="0">0 - Tidak Ada</option><option value="1">1 - &lt; 100x/mnt</option><option value="2">2 - &gt; 100x/mnt</option></select></div>
+                        <div class="flex flex-col"><label class="text-[10px] font-black text-gray-400 uppercase">Grimace (Refleks)</label>
+                        <select id="ap_g" onchange="hitungAPGAR()" class="p-2 border-b-2 border-gray-100 font-bold outline-none"><option value="0">0 - Tidak Ada Respon</option><option value="1">1 - Meringis</option><option value="2">2 - Menangis/Batuk</option></select></div>
+                        <div class="flex flex-col"><label class="text-[10px] font-black text-gray-400 uppercase">Activity (Otot)</label>
+                        <select id="ap_ac" onchange="hitungAPGAR()" class="p-2 border-b-2 border-gray-100 font-bold outline-none"><option value="0">0 - Lemas/Lumpuh</option><option value="1">1 - Sedikit Fleksi</option><option value="2">2 - Aktif</option></select></div>
+                        <div class="flex flex-col"><label class="text-[10px] font-black text-gray-400 uppercase">Respiration (Napas)</label>
+                        <select id="ap_r" onchange="hitungAPGAR()" class="p-2 border-b-2 border-gray-100 font-bold outline-none"><option value="0">0 - Tidak Ada</option><option value="1">1 - Lambat/Lemah</option><option value="2">2 - Menangis Kuat</option></select></div>
+                    </div>
+
+                    <div id="res_apgar" class="p-6 bg-rose-600 text-white rounded-3xl text-center shadow-xl">
+                        <p class="text-[10px] font-black uppercase opacity-60 mb-1">Skor Total</p>
+                        <p id="val_apgar" class="text-6xl font-black">0</p>
+                        <p id="desc_apgar" class="mt-2 text-sm font-extrabold bg-black/20 inline-block px-4 py-1 rounded-full">Asfiksia Berat</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hpl" class="tab-content">
+                <h2 class="text-lg font-extrabold text-indigo-900 mb-6 border-l-4 border-indigo-500 pl-3 uppercase">Estimasi Persalinan &amp; UK</h2>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 p-6 rounded-3xl border-2 border-dashed border-gray-200 text-center">
+                        <label class="block text-xs font-black text-gray-500 uppercase mb-4 tracking-tighter">Masukkan Tanggal HPHT</label>
+                        <input type="date" id="hpht_date" class="bg-white p-4 rounded-2xl border shadow-sm outline-none font-black text-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all">
+                    </div>
+                    <button onclick="hitungHPL()" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-black shadow-lg hover:bg-indigo-700 active:scale-95 transition-all uppercase">Hitung Prediksi</button>
+                    
+                    <div id="res_hpl" class="hidden space-y-4">
+                        <div class="p-8 bg-gradient-to-tr from-indigo-800 to-purple-700 text-white rounded-3xl text-center shadow-2xl">
+                            <p class="text-[10px] font-black uppercase opacity-60 mb-2 tracking-[0.2em]">Estimasi Hari Lahir (HPL)</p>
+                            <p id="val_hpl" class="text-3xl font-black">-- --- ----</p>
+                            <hr class="my-5 opacity-20">
+                            <p class="text-[10px] font-black uppercase opacity-60 mb-2 tracking-[0.2em]">Usia Kehamilan (UK)</p>
+                            <p id="val_usia_hamil" class="text-xl font-bold">-- Minggu -- Hari</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dosis" class="tab-content">
+                <h2 class="text-lg font-extrabold text-green-900 mb-6 border-l-4 border-green-500 pl-3 uppercase">Dosis Obat Anak</h2>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-2xl"><label class="text-[10px] font-black text-gray-400 uppercase">BB Anak (kg)</label><input type="number" id="bb_anak" class="w-full bg-transparent font-black" placeholder="10"></div>
+                        <div class="bg-gray-50 p-4 rounded-2xl"><label class="text-[10px] font-black text-gray-400 uppercase">Dosis (mg/kg)</label><input type="number" id="dosis_std" class="w-full bg-transparent font-black" placeholder="10"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-2xl"><label class="text-[10px] font-black text-gray-400 uppercase">Sediaan (mg)</label><input type="number" id="sediaan_mg" class="w-full bg-transparent font-black" placeholder="500"></div>
+                        <div class="bg-gray-50 p-4 rounded-2xl"><label class="text-[10px] font-black text-gray-400 uppercase">Volume (ml)</label><input type="number" id="sediaan_ml" class="w-full bg-transparent font-black" placeholder="5"></div>
+                    </div>
+                    <button onclick="hitungDosis()" class="w-full bg-green-600 text-white py-4 rounded-2xl font-black shadow-lg">HITUNG DOSIS</button>
+                    <div id="res_dosis" class="hidden p-6 bg-green-50 border-2 border-green-200 rounded-3xl text-center">
+                        <p class="text-[10px] font-black text-green-600 uppercase mb-2">Volume Diberikan</p>
+                        <p class="text-5xl font-black text-green-900"><span id="val_dosis_ml">0</span> <span class="text-xl">ml</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gcs" class="tab-content">
+                <h2 class="text-lg font-extrabold text-purple-900 mb-6 border-l-4 border-purple-500 pl-3 uppercase">GCS Scoring</h2>
+                <div class="space-y-4">
+                    <select id="gcs_e" onchange="hitungGCS()" class="w-full p-4 bg-gray-50 rounded-2xl border-none outline-none font-bold"><option value="4">E4 - Spontan</option><option value="3">E3 - Suara</option><option value="2">E2 - Nyeri</option><option value="1">E1 - Nihil</option></select>
+                    <select id="gcs_v" onchange="hitungGCS()" class="w-full p-4 bg-gray-50 rounded-2xl border-none outline-none font-bold"><option value="5">V5 - Orientasi</option><option value="4">V4 - Bingung</option><option value="3">V3 - Kata Tak Tepat</option><option value="2">V2 - Erang</option><option value="1">V1 - Nihil</option></select>
+                    <select id="gcs_m" onchange="hitungGCS()" class="w-full p-4 bg-gray-50 rounded-2xl border-none outline-none font-bold"><option value="6">M6 - Ikut Perintah</option><option value="5">M5 - Lokalisir Nyeri</option><option value="4">M4 - Avoid</option><option value="3">M3 - Dekortikasi</option><option value="2">M2 - Deserebrasi</option><option value="1">M1 - Nihil</option></select>
+                    <div class="mt-4 p-8 bg-purple-800 text-white rounded-3xl text-center shadow-lg">
+                        <p id="val_gcs" class="text-7xl font-black">15</p>
+                        <p id="desc_gcs" class="text-lg font-extrabold opacity-80 uppercase tracking-widest mt-2">Compos Mentis</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="map" class="tab-content">
+                <h2 class="text-lg font-extrabold text-red-900 mb-6 border-l-4 border-red-500 pl-3 uppercase">Mean Arterial Pressure</h2>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div class="bg-gray-50 p-4 rounded-2xl"><label class="text-[10px] font-black text-gray-400 uppercase">SYS</label><input type="number" id="map_sis" class="w-full bg-transparent font-black" placeholder="120"></div>
+                    <div class="bg-gray-50 p-4 rounded-2xl"><label class="text-[10px] font-black text-gray-400 uppercase">DIA</label><input type="number" id="map_dia" class="w-full bg-transparent font-black" placeholder="80"></div>
+                </div>
+                <button onclick="hitungMAP()" class="w-full bg-red-600 text-white py-4 rounded-2xl font-black shadow-lg">HITUNG MAP</button>
+                <div id="res_map" class="hidden mt-6 p-8 bg-red-700 text-white rounded-3xl text-center shadow-xl">
+                    <p id="val_map" class="text-7xl font-black">0</p>
+                    <p id="desc_map" class="font-extrabold uppercase mt-2">NORMAL</p>
+                </div>
+            </section>
+
+            <section id="parkland" class="tab-content">
+                <h2 class="text-lg font-extrabold text-orange-900 mb-6 border-l-4 border-orange-500 pl-3 uppercase">Parkland (Luka Bakar)</h2>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 p-4 rounded-2xl"><label class="text-[10px] font-black text-gray-400 uppercase">BB (kg)</label><input type="number" id="pl_bb" class="w-full bg-transparent font-black" placeholder="60"></div>
+                    <div class="bg-gray-50 p-4 rounded-2xl"><label class="text-[10px] font-black text-gray-400 uppercase">Luas LB (%)</label><input type="number" id="pl_luas" class="w-full bg-transparent font-black" placeholder="20"></div>
+                    <button onclick="hitungParkland()" class="w-full bg-orange-600 text-white py-4 rounded-2xl font-black shadow-lg uppercase">Hitung Cairan RL</button>
+                    <div id="res_parkland" class="hidden mt-4 grid grid-cols-1 gap-4">
+                        <div class="bg-orange-800 text-white p-6 rounded-3xl text-center"><p class="text-[10px] font-bold opacity-60 uppercase mb-1">Total 24 Jam Pertama</p><p class="text-4xl font-black"><span id="val_pl_total">0</span> <span class="text-sm">ml</span></p></div>
+                        <div class="grid grid-cols-2 gap-4"><div class="bg-blue-50 p-4 rounded-2xl border border-blue-100 text-center"><p class="text-[8px] font-bold text-blue-600 uppercase">8 Jam I</p><p id="val_pl_8" class="font-black text-blue-900">0</p></div><div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 text-center"><p class="text-[8px] font-bold text-emerald-600 uppercase">16 Jam II</p><p id="val_pl_16" class="font-black text-emerald-900">0</p></div></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="mt-auto bg-gray-900 text-[10px] text-gray-500 p-3 text-center uppercase font-bold tracking-widest border-t border-white/5">
+            Daftar Dosis &amp; Formula Sesuai Standar Klinis • by.adi.p
+        </footer>
+    </div>
+
+    
+
+
+<script src="js/script.js"></script>
+    
+    <style>
+        #pwa-install-ui { position: fixed; bottom: -120%; left: 0; width: 100%; background: #ffffff; z-index: 10000; padding: 24px; box-shadow: 0 -12px 48px rgba(0,0,0,0.2); border-radius: 32px 32px 0 0; transition: 0.7s cubic-bezier(0.19, 1, 0.22, 1); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; display: flex; align-items: center; gap: 20px; color: #202124; }
+        #pwa-install-ui.visible { bottom: 0; }
+        .pwa-icon-box { width: 68px; height: 68px; border-radius: 16px; background: #f1f3f4; background-image: url('icon-192.png'); background-size: cover; background-position: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); flex-shrink: 0; }
+        .pwa-info { flex: 1; }
+        .pwa-name { font-weight: 700; font-size: 19px; margin: 0; letter-spacing: -0.02em; }
+        .pwa-meta { font-size: 12px; color: #5f6368; font-weight: 500; }
+        .pwa-stars { color: #01875f; font-size: 11px; margin-top: 3px; }
+        .pwa-install-btn { background: #01875f; color: #ffffff; border: none; padding: 12px 28px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s; }
+        .pwa-install-btn:active { background: #016b4c; }
+    </style>
+    <div id="pwa-install-ui">
+        <div class="pwa-icon-box"></div>
+        <div class="pwa-info">
+            <p class="pwa-name">Kalkulator Medis</p>
+            <span class="pwa-meta">Versi 1.0.0 • Siap Offline</span>
+            <div class="pwa-stars">★★★★★ <span style="color:#5f6368;margin-left:4px">Play Store Standard</span></div>
+        </div>
+        <button class="pwa-install-btn" id="pwa-cta">Instal</button>
+    </div>
+    <script>
+      let pwaPrompt;
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').then(reg => {
+            console.log('SW Registered');
+            reg.onupdatefound = () => { const worker = reg.installing; worker.onstatechange = () => { if (worker.state === "installed" && navigator.serviceWorker.controller) window.location.reload(); }; };
+          });
+        });
+      }
+      
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault(); pwaPrompt = e;
+        setTimeout(() => document.getElementById('pwa-install-ui')?.classList.add('visible'), 2500);
+      });
+      document.getElementById('pwa-cta')?.addEventListener('click', async () => {
+        if (pwaPrompt) { 
+            pwaPrompt.prompt(); 
+            const { outcome } = await pwaPrompt.userChoice; 
+            if (outcome === 'accepted') document.getElementById('pwa-install-ui').classList.remove('visible');
+            pwaPrompt = null; 
+        }
+      });
+    </script>
+</body></html>
